@@ -1,0 +1,13 @@
+<h1>All the movies lists</h1>
+<%= link_to "Add a new list", new_list_path, class: "btn btn-primary" %>
+<ul class="list-group">
+  <% @lists.each do |list| %>
+    <li class="list-group-item"><h5><%= link_to list.name.upcase, list_path(list) %></h5> </br> <%= link_to "Delete", list_path(list), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"} %> </li>
+  <% end %>
+</ul>
+<h4>All the movies</h4>
+<ul>
+  <% @movies.each do |movie| %>
+    <li><%= movie.title %></li>
+  <% end %>
+</ul>
